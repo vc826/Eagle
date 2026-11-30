@@ -4,8 +4,8 @@ import { supabase } from '@/lib/supabase';
 import { Field, Notice, buttonVariants, inputClass } from '@/components/ui/primitives';
 import { AdminPasswordResetForm } from '@/components/admin/AdminPasswordResetForm';
 
-const ADMIN_EMAIL_DOMAIN = 'eagle-admin.com';
-
+const ADMIN_USERNAME = 'eagle77077';
+const ADMIN_EMAIL = 'victorwilliams0555@gmail.com';
 function classifySignInError(message: string): { reason: string; lockedOut: boolean; display: string } {
   const lower = message.toLowerCase();
   if (lower.includes('too many') || lower.includes('rate limit')) {
@@ -49,12 +49,19 @@ export function AdminSignInForm() {
     setError(null);
     setNotice(null);
     const name = username.trim().toLowerCase();
-    if (!name || !password) {
-      setError('Enter your username and password.');
-      return;
-    }
-    setSubmitting(true);
-    const derivedEmail = `${name}@${ADMIN_EMAIL_DOMAIN}`;
+
+if (!name || !password) {
+  setError('Enter your username and password.');
+  return;
+}
+
+if (name !== ADMIN_USERNAME) {
+  setError('The username or password you entered is not correct.');
+  return;
+}
+
+setSubmitting(true);
+const derivedEmail = ADMIN_EMAIL;
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email: derivedEmail,
       password,
